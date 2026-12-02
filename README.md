@@ -22,7 +22,8 @@ This is the project repository for YOLOv3 boat detection.
 ### Data Not Provided
 These files cannot be uploaded due to size limits (>25MB). See more information in **Additional Data Sources**.
 - PlanetScope PNG tiles (930MB): available upon request. 
-- yolov3_boatv3_final.weights` (235MB): Model weights, provided below via Zenodo.
+- `yolov3_boatv3_final.weights` (235MB): Model weights, provided below via Zenodo.
+- ArcGIS Pro project file (8.6GB): available upon request.
 
 ### Software Used
 - VSCodium
