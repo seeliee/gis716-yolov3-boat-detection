@@ -18,7 +18,11 @@ This is the project repository for YOLOv3 boat detection.
   - `obj.data`: Training information.
   - `obj.names`: Class IDs.
   - `yolov3_boat.cfg`: Class configuration (boats and boat wakes).
-  - `yolov3_boatv3_final.weights`: Model weights.
+ 
+### Data Not Provided
+These files cannot be uploaded due to size limits (>25MB). See more information in **Additional Data Sources**.
+- PlanetScope PNG tiles (930MB): available upon request. 
+- yolov3_boatv3_final.weights` (235MB): Model weights, provided below via Zenodo.
 
 ### Software Used
 - VSCodium
@@ -26,7 +30,7 @@ This is the project repository for YOLOv3 boat detection.
 - ArcGIS Pro Version 3.7.3 (Windows, CachyOS & Wine)
 
 ### Additional Data Sources
-These are the links to data source files not included in this repository, either because they are too big to upload, or do not belong to me and must be sourced.
+These are the links to some data source files not included in this repository, either because they are too big to upload, or do not belong to me and must be sourced.
 - ArcGIS Hub U.S. State Boundaries: [https://hub.arcgis.com/datasets/TrainingServices::us-state-boundaries/about](https://hub.arcgis.com/datasets/TrainingServices::us-state-boundaries/about)
 - Model weights & configuration (Zenodo): [https://zenodo.org/records/5780117](https://zenodo.org/records/6647299)
 - Model configuration (GitHub): [https://github.com/swricci/small-boat-detector/tree/v1.0](https://github.com/swricci/small-boat-detector/tree/v1.0)
