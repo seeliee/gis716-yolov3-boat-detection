@@ -1,13 +1,14 @@
 # High-Resolution Satellite Imagery for Identifying Recreational Small Boat Mobility Within Estuaries
-## For GIS 716 / CSC 716: Geospatial Artificial Intelligence
+For GIS 716 / CSC 716: Geospatial Artificial Intelligence
 This is the project repository for YOLOv3 boat detection.
 
-### Data Structure
+## Data Structure
+### Provided Data
 - `geotiff_slicer.ipynb`: Jupyter Notebook containing all scripts used in this project. This includes:
   - Stretching band values.
   - Applying cloud masks.
   - Slicing GeoTIFFs into PNGs for detection.
-  - Writing PNG tilepaths to `dataset.txt` for detection.
+  - Writing PNG tile file paths to `dataset.txt` for detection.
   - Converting JSON pixel outputs (`dataset_result.json`) into a spatial product (`detections.gpkg`) for use in ArcGIS Pro.
 - `dataset_result.json`: DarkNet YOLOv3 output. Contains all detections.
 - `detections.gpkg`: Geopackage containing boat and boat wake detection data, created from `dataset_result.json`.
@@ -37,3 +38,14 @@ These are the links to some data source files not included in this repository, e
 - Model configuration (GitHub): [https://github.com/swricci/small-boat-detector/tree/v1.0](https://github.com/swricci/small-boat-detector/tree/v1.0)
 - Planet Labs PlanetScope Imagery Documentation: [https://docs.planet.com/data/imagery/planetscope/](https://docs.planet.com/data/imagery/planetscope/)
 - YOLOv3: [github.com/AlexeyAB/darknet](github.com/AlexeyAB/darknet)
+
+## Data Processing Steps
+1. `geotiff_slicer.ipynb` takes GeoTIFF composites & cloud masks as file inputs (i.e., `geotiffs/raw/Backbay-NC-composite.tif`, `geotiffs/raw/Backbay-NC-composite_udm2.tif`)
+2. `geotiff_slicer.ipynb` outputs RGB stretch values (`stretch.json`), GeoTIFF tiles (`geotiffs/inference-tiles/tile_{NUMBER}.tif`), PNG tiles (`/geotiffs/inference-png/tile_{NUMBER}.png`), and PNG tile file paths (`small-boat-detector/data/dataset.txt`).
+3. PNG tiles (`/geotiffs/inference-png/tile_{NUMBER}.png`) and PNG tile file paths (`small-boat-detector/data/dataset.txt`) are input into the DarkNet script:
+```
+New-Item -ItemType Directory -Force results | Out-Null
+Get-Content data/dataset.txt | ForEach-Object {
+    $name = [System.IO.Path]::GetFileNameWithoutExtension($_)
+    ..\darknet\build\Release\darknet.exe detector test data/detect.data yolov3_boat.cfg yolov3_boatv3_final.weights $_ -ext_output -dont_show -thresh 0.25 -out "results/$name.json"
+} ```
