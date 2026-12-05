@@ -29,6 +29,10 @@ These files cannot be uploaded due to size limits (>25MB). See more information 
 - ArcGIS Pro project file (8.6GB): available upon request.
 
 ### Software Used
+- Python 3.13.5, with the following packages:
+  - [GDAL 3.10.3](https://pypi.org/project/GDAL/)
+  - [GeoPandas 1.2.1](https://pypi.org/project/geopandas/)
+  - [Shapely 2.2.0](https://pypi.org/project/shapely/)
 - VSCodium
 - Visual Studio Code & CMake - to compile Darknet on Windows
 - ArcGIS Pro Version 3.7.3 (Windows, CachyOS & Wine)
@@ -40,6 +44,9 @@ These are the links to some data source files not included in this repository, e
 - Model configuration (GitHub): [https://github.com/swricci/small-boat-detector/tree/v1.0](https://github.com/swricci/small-boat-detector/tree/v1.0)
 - Planet Labs PlanetScope Imagery Documentation: [https://docs.planet.com/data/imagery/planetscope/](https://docs.planet.com/data/imagery/planetscope/)
 - YOLOv3: [github.com/AlexeyAB/darknet](github.com/AlexeyAB/darknet)
+
+## Building Darknet for Windows/Linux
+The [Darknet FAQ](https://www.ccoderun.ca/programming/darknet_faq/) provides detailed instructions on how to build Darknet/YOLOv3 for [Windows](https://www.ccoderun.ca/programming/darknet_faq/#how_to_build_on_windows) and [Linux](https://www.ccoderun.ca/programming/darknet_faq/#how_to_build_on_linux). Please follow the appropriate tutorial according to your operating system.
 
 ## Data Processing Steps
 1. `geotiff_slicer.ipynb` takes GeoTIFF composites & cloud masks as file inputs (i.e., `geotiffs/raw/Backbay-NC-composite.tif`, `geotiffs/raw/Backbay-NC-composite_udm2.tif`)
